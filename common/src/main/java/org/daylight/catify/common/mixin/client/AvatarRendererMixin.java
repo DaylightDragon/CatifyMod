@@ -41,44 +41,4 @@ public abstract class AvatarRendererMixin<AvatarlikeEntity extends Avatar & Clie
             }
         }
     }
-
-//    @ModifyArg(
-//            method = "renderRightHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;Z)V",
-//            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;renderHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;Lnet/minecraft/client/model/geom/ModelPart;Z)V", remap = false)
-//    )
-//    private Identifier replaceRightArmSkin(Identifier skinTexture) {
-//        if (ConfigHandler.catHandActive.getCached() && ConfigHandler.replacementActive.getCached() &&
-//                PlayerToCatReplacer.shouldReplace(getPlayer())) {
-//            return getHandTexture(skinTexture);
-//        }
-//        return skinTexture;
-//    }
-//
-//    @ModifyArg(
-//            method = "renderLeftHand",
-//            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;renderHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;Lnet/minecraft/client/model/geom/ModelPart;Z)V")
-//    )
-//    private Identifier replaceLeftArmSkin(Identifier skinTexture) {
-//        if (ConfigHandler.catHandActive.getCached() && ConfigHandler.replacementActive.getCached()
-//                && PlayerToCatReplacer.shouldReplace(getPlayer())) {
-//            return getHandTexture(skinTexture);
-//        }
-//        return skinTexture;
-//    }
-
-    @Unique
-    private Identifier getHandTexture(Identifier defaultValue) {
-        if(!ConfigHandler.catVariantVanilla.getCached() || Minecraft.getInstance().player == null) {
-            if(Data.catHandTexture != null) return Data.catHandTexture;
-            else return defaultValue;
-        }
-        Optional<ResourceKey<CatVariant>> optional = CatVariantUtils.deserializeVariant(Minecraft.getInstance().player.registryAccess(), ConfigHandler.catVariant.getCached()).unwrapKey();
-        if(optional.isEmpty()) return defaultValue;
-        return ModResources.CAT_HAND_BY_VARIANT.get(optional.get());
-    }
-
-    @Unique
-    private AbstractClientPlayer getPlayer() {
-        return Minecraft.getInstance().player;
-    }
 }
