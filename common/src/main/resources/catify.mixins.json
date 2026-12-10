@@ -4,23 +4,24 @@
   "compatibilityLevel": "JAVA_25",
   "minVersion": "0.8",
   "client": [
+    "client.AvatarRendererMixin",
     "client.CatAccessor",
     "client.CatMixin",
     "client.CatRendererMixin",
     "client.CatRenderStateMixin",
-    "client.EntityRendererMixin",
     "client.EntityRenderDispatcherMixin",
+    "client.EntityRendererMixin",
     "client.GameRendererMixin",
     "client.GuiEntityRendererMixin",
-    "client.InventoryScreenMixin",
-    "client.WalkAnimationStateAccessor",
+    "client.LevelRendererMixin",
     "client.LivingEntityRendererMixin",
-    "client.AvatarRendererMixin",
     "client.RenderLayerAccessor",
-    "client.LevelRendererMixin"
+    "client.ScreenMixin",
+    "client.WalkAnimationStateAccessor"
   ],
   "mixins": [
     "client.EntityMixin",
+    "client.EntityPortraitWidgetMixin",
     "client.GuiGraphicsExtractorMixin"
   ],
   "injectors": {

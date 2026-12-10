@@ -73,7 +73,7 @@ public abstract class EntityRenderDispatcherMixin {
 
                 catState.lightCoords = playerState.lightCoords;
 
-                if(TemporaryFlags.CURRENTLY_RENDERING_INVENTORY.isSet() && TemporaryFlags.CURRENTLY_RENDERING_INVENTORY.get() == true) {
+                if(TemporaryFlags.CURRENTLY_RENDERING_SCREEN.isSet() && TemporaryFlags.CURRENTLY_RENDERING_SCREEN.get() == true) {
                     if (StateStorage.inventoryRelativeHeadYaw != null) catState.yRot = StateStorage.inventoryRelativeHeadYaw;
                     if (StateStorage.inventoryBodyYaw != null) catState.bodyRot = StateStorage.inventoryBodyYaw;
                     if (StateStorage.inventoryPitch != null) catState.xRot = StateStorage.inventoryPitch;

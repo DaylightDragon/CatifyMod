@@ -27,6 +27,7 @@ import org.joml.Vector3fc;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -49,7 +50,7 @@ public class GuiGraphicsExtractorMixin {
             cancellable = true
     )
     public void entity(EntityRenderState renderState, float scale, Vector3fc translation, Quaternionfc rotation, Quaternionfc overrideCameraAngle, int x0, int y0, int x1, int y1, CallbackInfo ci) {
-        EntityRenderState stateToRender = getNewState(renderState, x0, x1, y0, y1);
+        EntityRenderState stateToRender = catify$getNewState(renderState, x0, x1, y0, y1);
         if(stateToRender == null) stateToRender = renderState;
         else {
             ci.cancel();
@@ -59,13 +60,15 @@ public class GuiGraphicsExtractorMixin {
         this.guiRenderState.addPicturesInPictureState(new GuiEntityRenderState(stateToRender, translation, rotation, overrideCameraAngle, x0, y0, x1, y1, scale, this.scissorStack.peek()));
     }
 
-    private EntityRenderState getNewState(EntityRenderState original, int x0, int x1, int y0, int y1) {
+    @Unique
+    private EntityRenderState catify$getNewState(EntityRenderState original, int x0, int x1, int y0, int y1) {
         if (!(original instanceof AvatarRenderState playerState)) return original;
 
         if (!ConfigHandler.replacementActive.getCached()) return original;
 
         // Проверяем, нужно ли заменить (используя вашу логику StateStorage)
         UUID uuid = StateStorage.inventoryPlayerUUID; // currentStates.get(playerState);
+//        System.out.println("UUID: " + uuid);
         if (uuid == null) return original;
 
         Player player = PlayerToCatReplacer.getPlayerById(uuid);
@@ -102,7 +105,7 @@ public class GuiGraphicsExtractorMixin {
         }
 
         // Обрабатываем специальную логику GUI (например, повороты в инвентаре)
-        if (TemporaryFlags.CURRENTLY_RENDERING_INVENTORY.isSet() && Boolean.TRUE.equals(TemporaryFlags.CURRENTLY_RENDERING_INVENTORY.get())) {
+        if (TemporaryFlags.CURRENTLY_RENDERING_SCREEN.isSet() && Boolean.TRUE.equals(TemporaryFlags.CURRENTLY_RENDERING_SCREEN.get())) {
 //            System.out.println("special");
 //            if (StateStorage.inventoryRelativeHeadYaw != null) catState.yRot = StateStorage.inventoryRelativeHeadYaw;
 //            if (StateStorage.inventoryBodyYaw != null) catState.bodyRot = StateStorage.inventoryBodyYaw;
@@ -110,12 +113,8 @@ public class GuiGraphicsExtractorMixin {
 
             Window window = Minecraft.getInstance().getWindow();
 
-            float mouseX = (float) (Minecraft.getInstance().mouseHandler.getScaledXPos(window)
-                    * window.getGuiScaledWidth()
-                    / window.getScreenWidth());
-            float mouseY = (float) (Minecraft.getInstance().mouseHandler.getScaledYPos(window)
-                    * window.getGuiScaledHeight()
-                    / window.getScreenHeight());
+            double mouseX = Minecraft.getInstance().mouseHandler.getScaledXPos(window);
+            double mouseY = Minecraft.getInstance().mouseHandler.getScaledYPos(window);
 
             float centerX = (x0 + x1) / 2.0F;
             float centerY = (y0 + y1) / 2.0F;
