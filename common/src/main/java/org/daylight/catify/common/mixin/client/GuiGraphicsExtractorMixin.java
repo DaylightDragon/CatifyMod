@@ -1,5 +1,6 @@
 package org.daylight.catify.common.mixin.client;
 
+import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -107,12 +108,14 @@ public class GuiGraphicsExtractorMixin {
 //            if (StateStorage.inventoryBodyYaw != null) catState.bodyRot = StateStorage.inventoryBodyYaw;
 //            if (StateStorage.inventoryPitch != null) catState.xRot = StateStorage.inventoryPitch;
 
-            float mouseX = (float) (Minecraft.getInstance().mouseHandler.xpos()
-                    * Minecraft.getInstance().getWindow().getGuiScaledWidth()
-                    / Minecraft.getInstance().getWindow().getScreenWidth());
-            float mouseY = (float) (Minecraft.getInstance().mouseHandler.ypos()
-                    * Minecraft.getInstance().getWindow().getGuiScaledHeight()
-                    / Minecraft.getInstance().getWindow().getScreenHeight());
+            Window window = Minecraft.getInstance().getWindow();
+
+            float mouseX = (float) (Minecraft.getInstance().mouseHandler.getScaledXPos(window)
+                    * window.getGuiScaledWidth()
+                    / window.getScreenWidth());
+            float mouseY = (float) (Minecraft.getInstance().mouseHandler.getScaledYPos(window)
+                    * window.getGuiScaledHeight()
+                    / window.getScreenHeight());
 
             float centerX = (x0 + x1) / 2.0F;
             float centerY = (y0 + y1) / 2.0F;

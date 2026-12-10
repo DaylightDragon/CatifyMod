@@ -9,12 +9,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(InventoryScreen.class)
 public class InventoryScreenMixin {
-    @Inject(method = "extractEntityInInventoryFollowsMouse", at = @At("HEAD"))
+    @Inject(method = "extractRenderState", at = @At("HEAD"))
     private static void beforeInventoryRender(CallbackInfo ci) {
         TemporaryFlags.CURRENTLY_RENDERING_INVENTORY.set(true);
     }
 
-    @Inject(method = "extractEntityInInventoryFollowsMouse", at = @At("TAIL"))
+    @Inject(method = "extractRenderState", at = @At("TAIL"))
     private static void afterInventoryRender(CallbackInfo ci) {
         TemporaryFlags.CURRENTLY_RENDERING_INVENTORY.clear();
     }

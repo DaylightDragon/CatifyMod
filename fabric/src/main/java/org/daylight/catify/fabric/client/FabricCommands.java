@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.animal.feline.CatVariant;
+import org.daylight.catify.common.ClientListSuggestion;
 import org.daylight.catify.common.InvisibilityBehaviour;
 import org.daylight.catify.common.config.ConfigHandler;
 import org.daylight.catify.common.config.Data;
@@ -56,7 +57,7 @@ public class FabricCommands {
                 // /catify variant <variant>
                 .then(ClientCommands.literal("variant")
                         .then(ClientCommands.argument("variant", StringArgumentType.word())
-                                .suggests((suggestContext, builder) -> suggestVariants(builder, CatSkinManager.ALL_VARIANTS))
+                                .suggests(new ClientListSuggestion(CatSkinManager.ALL_VARIANTS).toBrigadier())
                                 .executes(argContext -> {
                                     Minecraft client = Minecraft.getInstance();
                                     if (client.player == null) return 0;
@@ -66,7 +67,7 @@ public class FabricCommands {
                                     try {
                                         if (CatSkinManager.isVanillaVariant(variantName)) {
                                             Holder<CatVariant> variant = CatVariantUtils.deserializeVariant(
-                                                    argContext.getSource().registryAccess(), variantName);
+                                                    argContext.getSource().getEntity().registryAccess(), variantName);
                                             String name = CatVariantUtils.serializeVariant(variant);
 
                                             ConfigHandler.catVariant.set(name);
@@ -116,7 +117,7 @@ public class FabricCommands {
                 .then(ClientCommands.literal("enabled")
                         .executes(catModeContext -> performSetCatActive(!ConfigHandler.replacementActive.get()))
                         .then(ClientCommands.argument("state", StringArgumentType.word())
-                                .suggests((suggestionContext, builder) -> suggestVariants(builder, MODES_OF_OFF))
+                                .suggests(new ClientListSuggestion(MODES_OF_OFF).toBrigadier())
                                 .executes(argContext -> {
                                     Boolean state = getOnOffState(argContext, "state");
                                     return state != null ? performSetCatActive(state) : 0;
@@ -127,7 +128,7 @@ public class FabricCommands {
                 .then(ClientCommands.literal("hand")
                         .executes(catHandContext -> performSetCatHandActive(!ConfigHandler.catHandActive.get()))
                         .then(ClientCommands.argument("state", StringArgumentType.word())
-                                .suggests((suggestionContext, builder) -> suggestVariants(builder, MODES_OF_OFF))
+                                .suggests(new ClientListSuggestion(MODES_OF_OFF).toBrigadier())
                                 .executes(argContext -> {
                                     Boolean state = getOnOffState(argContext, "state");
                                     if (state != null) {
@@ -148,7 +149,7 @@ public class FabricCommands {
                 .then(ClientCommands.literal("damage")
                         .executes(catDamageContext -> performSetCatDamageVisible(!ConfigHandler.catDamageVisible.get()))
                         .then(ClientCommands.argument("visible", StringArgumentType.word())
-                                .suggests((suggestionContext, builder) -> suggestVariants(builder, MODES_OF_OFF))
+                                .suggests(new ClientListSuggestion(MODES_OF_OFF).toBrigadier())
                                 .executes(argContext -> {
                                     Boolean state = getOnOffState(argContext, "visible");
                                     return state != null ? performSetCatDamageVisible(state) : 0;
@@ -158,7 +159,7 @@ public class FabricCommands {
                 // /catify invisibility <mode>
                 .then(ClientCommands.literal("invisibility")
                         .then(ClientCommands.argument("mode", StringArgumentType.word())
-                                .suggests((suggestionContext, builder) -> suggestVariants(builder, INVISIBILITY_MODES))
+                                .suggests(new ClientListSuggestion(INVISIBILITY_MODES).toBrigadier())
                                 .executes(argContext -> {
                                     Minecraft mc = Minecraft.getInstance();
                                     String stateStr = StringArgumentType.getString(argContext, "mode");

@@ -14,7 +14,6 @@ import net.minecraft.client.player.AbstractClientPlayer;
 //import net.minecraft.registry.TagKey;
 //import net.minecraft.registry.RegistryKeys;
 //import net.minecraft.registry.entry.RegistryEntry;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -26,6 +25,7 @@ import net.minecraft.world.entity.animal.feline.Cat;
 import net.minecraft.world.entity.animal.feline.CatVariant;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import org.daylight.catify.common.CatSkinTextureProvider;
 import org.daylight.catify.common.Catify;
 import org.daylight.catify.common.interfaces.CustomCatTextureHolder;
 import org.daylight.catify.common.config.ConfigHandler;
@@ -250,12 +250,8 @@ public class PlayerToCatReplacer {
                 return null;
             }
 
-            NativeImage image = NativeImage.read(new FileInputStream(file));
-            Supplier<String> nameSupplier = () -> subfolder + "/" + skinName;
-            DynamicTexture texture = new DynamicTexture(nameSupplier, image);
-
-            Identifier id = Identifier.fromNamespaceAndPath("catmodel", nameSupplier.get());
-            Minecraft.getInstance().getTextureManager().register(id, texture);
+            Identifier id = Identifier.fromNamespaceAndPath("catmodel", subfolder + "/" + skinName);
+            Minecraft.getInstance().getTextureManager().registerProvider(id, new CatSkinTextureProvider(file.toPath()));
             return id;
         } catch (Exception e) {
             e.printStackTrace();
